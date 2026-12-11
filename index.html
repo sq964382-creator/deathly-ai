@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100d1c">
+<title>Deathly — AI Girl Assistant</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{color-scheme:dark;--bg:#100d1c;--panel:#1b1730;--pink:#ff72b6;--violet:#a98bff;--text:#f7f2ff;--muted:#bcb3ce}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#35204c 0,#100d1c 48%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.app{max-width:650px;margin:auto;padding:18px 16px 28px}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:24px;font-weight:800;letter-spacing:1px}.status{font-size:12px;color:#b9ffd6;background:#19352b;padding:7px 10px;border-radius:20px}
+.hero{text-align:center;padding:20px 0 12px}.avatar-wrap{height:220px;display:grid;place-items:center;position:relative}
+.avatar{width:150px;height:178px;position:relative;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 12px 22px #0008)}
+.hair{position:absolute;left:17px;top:4px;width:116px;height:115px;background:linear-gradient(135deg,#21152e,#69417e);border-radius:54% 48% 40% 42%;z-index:2}
+.face{position:absolute;left:31px;top:34px;width:88px;height:104px;background:linear-gradient(145deg,#ffe0d5,#eeb8b9);border-radius:48% 48% 45% 45%;z-index:3}
+.fringe{position:absolute;z-index:4;left:26px;top:12px;width:100px;height:58px;background:#34203e;clip-path:polygon(0 0,100% 0,92% 65%,72% 43%,61% 100%,47% 49%,28% 91%,20% 46%,5% 70%)}
+.eye{position:absolute;top:75px;width:13px;height:19px;background:#382345;border-radius:50%;z-index:5}.eye.left{left:49px}.eye.right{right:49px}
+.eye:after{content:"";position:absolute;width:4px;height:6px;background:white;border-radius:50%;left:3px;top:3px}
+.blush{position:absolute;top:98px;width:17px;height:8px;background:#f18c9d77;border-radius:50%;z-index:5}.blush.l{left:37px}.blush.r{right:37px}
+.mouth{position:absolute;z-index:5;left:70px;top:109px;width:12px;height:6px;border-bottom:2px solid #a34e67;border-radius:50%}
+.body{position:absolute;left:25px;top:128px;width:100px;height:55px;background:linear-gradient(135deg,#a98bff,#ff72b6);border-radius:45px 45px 16px 16px;z-index:1}
+.spark{position:absolute;color:#ffd5ef;font-size:20px;animation:twinkle 2s infinite}.s1{left:12%;top:30%}.s2{right:13%;top:20%;animation-delay:.8s}
+@keyframes float{50%{transform:translateY(-8px)}}@keyframes twinkle{50%{opacity:.25;transform:scale(.7)}}
+h1{font-size:30px;margin:4px 0}.subtitle{color:var(--muted);font-size:14px}.mood{display:inline-block;margin-top:10px;padding:7px 13px;border:1px solid #ffffff20;border-radius:20px;color:#ffd2e9;font-size:13px}
+.panel{background:#1b1730dd;border:1px solid #ffffff15;border-radius:20px;padding:15px;margin-top:15px;box-shadow:0 10px 30px #0003}
+.chat{height:230px;overflow:auto;display:flex;flex-direction:column;gap:10px}.bubble{max-width:88%;padding:10px 13px;border-radius:15px;line-height:1.4;font-size:14px;white-space:pre-wrap}.bot{align-self:flex-start;background:#302647}.user{align-self:flex-end;background:#593a70}
+.controls{display:flex;gap:8px;margin-top:12px}.controls input{min-width:0;flex:1;background:#100d1c;border:1px solid #514566;color:white;border-radius:13px;padding:12px;font-size:15px;outline:none}
+button{border:0;border-radius:13px;padding:11px 14px;background:linear-gradient(135deg,#a98bff,#e66ba8);color:#160f24;font-weight:750;font-size:14px}
+button.secondary{background:#332945;color:#f6eaff;border:1px solid #ffffff20}button:active{transform:scale(.97)}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.tools button{width:100%}
+.settings{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.settings select{background:#100d1c;color:white;border:1px solid #514566;border-radius:10px;padding:9px}
+.note{color:#aaa0bb;font-size:12px;line-height:1.5;margin-top:12px}
+footer{text-align:center;color:#8f849f;font-size:11px;padding:18px 8px}
+@media(max-width:380px){.app{padding:12px}.avatar-wrap{height:195px}.avatar{transform:scale(.9)}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top"><div class="brand">✦ DEATHLY</div><div class="status" id="status">● तैयार हूँ</div></div>
+ <section class="hero">
+  <div class="avatar-wrap" aria-label="2D anime avatar">
+   <span class="spark s1">✧</span><span class="spark s2">✦</span>
+   <div class="avatar"><div class="hair"></div><div class="face"></div><div class="fringe"></div><div class="eye left"></div><div class="eye right"></div><div class="blush l"></div><div class="blush r"></div><div class="mouth"></div><div class="body"></div></div>
+  </div>
+  <h1>Deathly</h1><div class="subtitle">तुम्हारी दोस्त AI Assistant</div>
+  <div class="mood" id="mood">आज मेरा मूड अच्छा है ✨</div>
+ </section>
+ <section class="panel">
+  <div class="chat" id="chat" aria-live="polite">
+   <div class="bubble bot">नमस्ते Motu! मैं Deathly हूँ। मुझसे हिंदी, मराठी या English में बात कर सकते हो। 😊</div>
+  </div>
+  <div class="controls">
+   <input id="message" placeholder="Deathly से कुछ पूछो..." autocomplete="off">
+   <button id="send">भेजो</button><button class="secondary" id="mic" title="बोलकर पूछें">🎙️</button>
+  </div>
+ </section>
+ <section class="panel">
+  <div class="tools">
+   <button id="speakToggle" class="secondary">🔊 आवाज़: चालू</button>
+   <button id="news">📰 आज की खबरें</button>
+   <button id="alarm" class="secondary">⏰ सुबह 8 बजे रिमाइंडर</button>
+   <button id="clear" class="secondary">🧹 चैट साफ़ करो</button>
+  </div>
+ </section>
+ <section class="panel">
+  <b>सेटिंग्स</b>
+  <div class="settings" style="margin-top:10px">
+   <label for="lang">बातचीत की भाषा:</label>
+   <select id="lang"><option value="hi-IN">हिंदी</option><option value="mr-IN">मराठी</option><option value="en-IN">English</option></select>
+   <button class="secondary" id="testVoice">आवाज़ जाँचें</button>
+  </div>
+  <div class="note">गोपनीयता: यह डेमो तुम्हारे संदेश किसी सर्वर पर नहीं भेजता और चैट को सेव नहीं करता। माइक्रोफ़ोन की आवाज़ ब्राउज़र की Speech Recognition सेवा द्वारा प्रोसेस हो सकती है। संवेदनशील जानकारी मत बोलना।</div>
+ </section>
+ <footer>Deathly Demo • ऐप खुली रहने पर ही सुनना और रिमाइंडर काम करेंगे।</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let voiceOn=true, recognition=null, lastAlarmDay="", alarmEnabled=false;
+const lang=()=>$("lang").value;
+function add(text,who="bot"){const d=document.createElement("div");d.className="bubble "+who;d.textContent=text;$("chat").appendChild(d);$("chat").scrollTop=$("chat").scrollHeight}
+function say(text){if(!voiceOn||!("speechSynthesis"in window))return; speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang();u.rate=1;u.pitch=1.08;const vs=speechSynthesis.getVoices();const v=vs.find(x=>x.lang.toLowerCase().startsWith(lang().slice(0,2).toLowerCase()));if(v)u.voice=v;speechSynthesis.speak(u)}
+function moodFor(text){let t=text.toLowerCase();if(/नहीं|nope|गलत|बेवकूफ|shut up/.test(t)){$("mood").textContent="अरे Motu, ज़रा प्यार से बात करो 😤";return "गुस्से वाला"}if(/धन्यवाद|शुक्रिया|love|प्यार|thanks/.test(t)){$("mood").textContent="अच्छा जी, आज बड़े प्यारे हो 💗";return "खुश"}$("mood").textContent="आज मेरा मूड अच्छा है ✨";return "दोस्ताना"}
+function answer(t){
+ const x=t.toLowerCase();moodFor(t);
+ if(/नमस्ते|हेलो|hello|hi\b|hey/.test(x))return "अरे Motu! बताओ, आज क्या करना है? मैं सुन रही हूँ।";
+ if(/तुम कौन|तुम्हारा नाम|who are you|तुम्हारा नाम क्या/.test(x))return "मेरा नाम Deathly है। मैं तुम्हारी दोस्ताना AI डेमो असिस्टेंट हूँ।";
+ if(/समय|टाइम|कितने बजे/.test(x))return "अभी तुम्हारे फोन के हिसाब से "+new Date().toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"})+" बजे हैं।";
+ if(/तारीख|आज कौन सा दिन|date/.test(x))return "आज "+new Date().toLocaleDateString("hi-IN",{weekday:"long",year:"numeric",month:"long",day:"numeric"})+" है।";
+ if(/खबर|न्यूज़|news/.test(x)){openNews();return "Motu, मैंने खबरें खोजने के लिए ब्राउज़र में खोज खोली है। वहाँ से भरोसेमंद स्रोत देखना।";}
+ if(/मराठी|meaning|अनुवाद|translate/.test(x))return "जिस वाक्य का अनुवाद चाहिए, उसे लिखो और बताओ किस भाषा में चाहिए। इस डेमो में अनुवाद सीमित है; बेहतर अनुवाद के लिए भरोसेमंद अनुवाद सेवा इस्तेमाल करो।";
+ if(/गुस्सा|नाराज़/.test(x))return "हाँ, कभी-कभी थोड़ा नखरा भी चलेगा! लेकिन मैं सम्मान से ही बात करूँगी।";
+ if(/बाय|अलविदा|good night/.test(x))return "ठीक है Motu, अपना ध्यान रखना। फिर मिलते हैं! 💜";
+ return "Motu, मैं अभी एक शुरुआती डेमो हूँ; मेरे पास हर सवाल का जवाब देने वाला ऑनलाइन AI दिमाग जुड़ा नहीं है। तुम सवाल को थोड़ा और साफ़ लिखो, या किसी भरोसेमंद स्रोत से जानकारी जाँचो।";
+}
+function send(){const v=$("message").value.trim();if(!v)return;$("message").value="";add(v,"user");const a=answer(v);setTimeout(()=>{add(a);say(a)},250)}
+$("send").onclick=send;$("message").addEventListener("keydown",e=>{if(e.key==="Enter")send()});
+$("speakToggle").onclick=()=>{voiceOn=!voiceOn;$("speakToggle").textContent=voiceOn?"🔊 आवाज़: चालू":"🔇 आवाज़: बंद";if(!voiceOn&&"speechSynthesis"in window)speechSynthesis.cancel()};
+function openNews(){window.open("https://news.google.com/?hl=hi&gl=IN&ceid=IN:hi","_blank","noopener")}
+$("news").onclick=()=>{openNews();add("मैंने हिंदी खबरों का पेज खोला है। खबरों को कई भरोसेमंद स्रोतों से मिलाकर देखना।")};
+$("clear").onclick=()=>{$("chat").innerHTML="";add("चैट साफ़ हो गई। बताओ Motu, अब क्या करना है?");};
+$("testVoice").onclick=()=>say("नमस्ते Motu! मैं Deathly हूँ। कैसी चल रही है तुम्हारी तैयारी?");
+$("alarm").onclick=async()=>{alarmEnabled=!alarmEnabled;$("alarm").textContent=alarmEnabled?"✅ 8 बजे रिमाइंडर चालू":"⏰ सुबह 8 बजे रिमाइंडर";if(alarmEnabled&&"Notification"in window&&Notification.permission==="default"){try{await Notification.requestPermission()}catch(e){}}add(alarmEnabled?"ठीक है Motu, ऐप खुली रहने पर सुबह 8 बजे याद दिलाऊँगी।":"8 बजे वाला रिमाइंडर बंद कर दिया।");};
+setInterval(()=>{if(!alarmEnabled)return;const d=new Date();const day=d.toDateString();if(d.getHours()===8&&d.getMinutes()===0&&lastAlarmDay!==day){lastAlarmDay=day;const msg="Motu, सुबह हो गई! उठो, आज का दिन शुरू करते हैं।";add(msg);say(msg);if("Notification"in window&&Notification.permission==="granted")new Notification("Deathly",{body:msg});}},15000);
+$("mic").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add("तुम्हारे ब्राउज़र में voice recognition उपलब्ध नहीं है। Chrome में कोशिश करो।");return}if(recognition){try{recognition.stop()}catch(e){}}
+ recognition=new SR();recognition.lang=lang();recognition.interimResults=false;recognition.onstart=()=>$("status").textContent="● सुन रही हूँ";recognition.onend=()=>$("status").textContent="● तैयार हूँ";recognition.onerror=()=>$("status").textContent="● माइक उपलब्ध नहीं";recognition.onresult=e=>{$("message").value=e.results[0][0].transcript;send()};try{recognition.start()}catch(e){add("माइक शुरू नहीं हो पाया। ब्राउज़र की microphone permission जाँचो।")}};
+if("serviceWorker"in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>

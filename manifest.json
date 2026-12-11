@@ -1,0 +1,9 @@
+{
+  "name": "Deathly AI Assistant",
+  "short_name": "Deathly",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#100d1c",
+  "theme_color": "#100d1c",
+  "description": "Hindi anime-style assistant demo"
+}
